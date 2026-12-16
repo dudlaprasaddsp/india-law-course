@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VidhiSetu — India Law Course, Constitution &amp; Bare Acts</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen antialiased">
+  <div class="max-w-4xl mx-auto px-4 pt-4 pb-20">
+    <!-- Header -->
+    <header class="flex flex-wrap items-center justify-between gap-3 mb-5">
+      <div class="flex items-center gap-2.5">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-amber-500/20 text-amber-400 border border-amber-500/30">
+          <i data-lucide="scale" class="w-5 h-5"></i>
+        </span>
+        <div>
+          <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white">VidhiSetu — India Law Course</h1>
+          <p class="text-xs text-slate-400">All LL.B. Subjects &bull; Constitution &amp; Articles &bull; BNS/BNSS/BSA &amp; Bare Acts</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="headerProgress" class="px-2.5 py-1 rounded-xl bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-xs font-semibold">0 / 14 Studied</span>
+      </div>
+    </header>
+
+    <!-- Single-row 4-Tab Navigation -->
+    <nav class="grid grid-cols-4 gap-1.5 p-1 rounded-2xl bg-slate-900 border border-slate-800 mb-5" aria-label="Main navigation">
+      <button type="button" data-tab="subjects" class="tab-btn flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-500 text-slate-950 transition">
+        <i data-lucide="book-open" class="w-4 h-4 shrink-0"></i>
+        <span class="truncate">Subjects</span>
+      </button>
+      <button type="button" data-tab="constitution" class="tab-btn flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-400 hover:text-white transition">
+        <i data-lucide="landmark" class="w-4 h-4 shrink-0"></i>
+        <span class="truncate">Constitution</span>
+      </button>
+      <button type="button" data-tab="laws" class="tab-btn flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-400 hover:text-white transition">
+        <i data-lucide="scroll-text" class="w-4 h-4 shrink-0"></i>
+        <span class="truncate">All Laws</span>
+      </button>
+      <button type="button" data-tab="quiz" class="tab-btn flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-400 hover:text-white transition">
+        <i data-lucide="help-circle" class="w-4 h-4 shrink-0"></i>
+        <span class="truncate">Quiz</span>
+      </button>
+    </nav>
+
+    <!-- TAB 1: ALL LAW SUBJECTS -->
+    <section id="panel-subjects" class="tab-panel active space-y-4">
+      <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-semibold text-white">Complete Law Course Syllabus (14 Core Subjects)</h2>
+            <p class="text-xs text-slate-400">Covers 3-Year &amp; 5-Year Integrated LL.B., Judiciary &amp; CLAT PG</p>
+          </div>
+          <button id="resetSubjectsBtn" type="button" class="self-start sm:self-auto text-xs text-slate-400 hover:text-white underline">Reset progress</button>
+        </div>
+        <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+          <div id="subjectProgressBar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-2 pt-1">
+          <input id="subjectSearch" type="text" placeholder="Search subject, statute, or topic (e.g. Contract, BNS, Writs)..." class="flex-1 px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500" />
+        </div>
+        <div id="subjectCats" class="flex flex-wrap gap-1.5">
+          <button type="button" data-scat="All" class="scat-btn px-3 py-1 rounded-lg text-xs font-semibold bg-amber-500 text-slate-950">All</button>
+          <button type="button" data-scat="Public Law" class="scat-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">Public Law</button>
+          <button type="button" data-scat="Criminal Law" class="scat-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">Criminal Law</button>
+          <button type="button" data-scat="Civil &amp; Commercial" class="scat-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">Civil &amp; Commercial</button>
+          <button type="button" data-scat="Procedural &amp; Ethics" class="scat-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">Procedural &amp; Ethics</button>
+        </div>
+      </div>
+      <div id="subjectsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+    </section>
+
+    <!-- TAB 2: CONSTITUTION OF INDIA -->
+    <section id="panel-constitution" class="tab-panel space-y-4">
+      <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-semibold text-white">Constitution of India Explorer</h2>
+            <p class="text-xs text-slate-400">Originally 395 Articles, 22 Parts, 8 Schedules &bull; Now 25 Parts &amp; 12 Schedules</p>
+          </div>
+          <div class="flex gap-1.5 p-1 rounded-xl bg-slate-950 border border-slate-800">
+            <button type="button" data-cview="articles" class="cview-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-500 text-slate-950">Articles</button>
+            <button type="button" data-cview="parts" class="cview-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-400 hover:text-white">Parts</button>
+            <button type="button" data-cview="schedules" class="cview-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-400 hover:text-white">12 Schedules</button>
+          </div>
+        </div>
+        <div id="articleControls" class="space-y-2.5">
+          <input id="articleSearch" type="text" placeholder="Search Article number or keyword (e.g. 21, 32, Equality, Emergency)..." class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500" />
+          <div id="articleFilters" class="flex flex-wrap gap-1.5">
+            <button type="button" data-apart="All" class="apart-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-500 text-slate-950">All</button>
+            <button type="button" data-apart="Fundamental Rights" class="apart-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">Fundamental Rights</button>
+            <button type="button" data-apart="DPSP &amp; Duties" class="apart-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">DPSP &amp; Duties</button>
+            <button type="button" data-apart="Union &amp; States" class="apart-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">Union &amp; States</button>
+            <button type="button" data-apart="Judiciary &amp; Writs" class="apart-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">Judiciary &amp; Writs</button>
+            <button type="button" data-apart="Emergency &amp; Amendment" class="apart-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">Emergency &amp; Amendment</button>
+          </div>
+        </div>
+      </div>
+      <div id="constitutionContent" class="space-y-3"></div>
+    </section>
+
+    <!-- TAB 3: ALL LAWS & BARE ACTS -->
+    <section id="panel-laws" class="tab-panel space-y-4">
+      <!-- BNS / BNSS / BSA Highlight Card -->
+      <div class="rounded-2xl bg-gradient-to-br from-slate-900 to-slate-900/80 border border-amber-500/30 p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-amber-400">In Force Since July 1, 2024</span>
+            <h2 class="text-base font-semibold text-white">New Criminal Laws vs. Old Codes</h2>
+          </div>
+          <span class="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-300 text-xs font-semibold">BNS &bull; BNSS &bull; BSA</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-slate-800 text-slate-400">
+                <th class="py-2 pr-3 font-semibold">Offence / Provision</th>
+                <th class="py-2 pr-3 font-semibold text-amber-300">BNS 2023</th>
+                <th class="py-2 font-semibold">Old IPC 1860</th>
+              </tr>
+            </thead>
+            <tbody id="bnsTableBody" class="divide-y divide-slate-800/70 text-slate-200"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Bare Acts Search & Filter -->
+      <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-3">
+        <h3 class="text-base font-semibold text-white">All Major Indian Laws &amp; Bare Acts</h3>
+        <input id="lawSearch" type="text" placeholder="Search Act name, year, or section (e.g. Contract, CPC, 1872, BNS)..." class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500" />
+        <div id="lawCats" class="flex flex-wrap gap-1.5">
+          <button type="button" data-lcat="All" class="lcat-btn px-3 py-1 rounded-lg text-xs font-semibold bg-amber-500 text-slate-950">All</button>
+          <button type="button" data-lcat="New Criminal Laws" class="lcat-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">New Criminal Laws</button>
+          <button type="button" data-lcat="Civil &amp; Commercial" class="lcat-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">Civil &amp; Commercial</button>
+          <button type="button" data-lcat="Procedure &amp; Property" class="lcat-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">Procedure &amp; Property</button>
+          <button type="button" data-lcat="Special &amp; Social" class="lcat-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">Special &amp; Social</button>
+        </div>
+      </div>
+      <div id="lawsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+    </section>
+
+    <!-- TAB 4: LAW QUIZ -->
+    <section id="panel-quiz" class="tab-panel space-y-4">
+      <div class="rounded-2xl bg-slate-900 border border-slate-800 p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-semibold text-white">Law Course Practice Quiz</h2>
+            <p class="text-xs text-slate-400">Test your grip on Articles, BNS sections, Contracts &amp; Procedure</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="quizScore" class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 text-xs font-semibold">Score: 0 / 0</span>
+            <button id="quizRestartBtn" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-300">Restart</button>
+          </div>
+        </div>
+        <div id="quizCats" class="flex flex-wrap gap-1.5">
+          <button type="button" data-qcat="All" class="qcat-btn px-3 py-1 rounded-lg text-xs font-semibold bg-amber-500 text-slate-950">All</button>
+          <button type="button" data-qcat="Constitution" class="qcat-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">Constitution</button>
+          <button type="button" data-qcat="Criminal (BNS)" class="qcat-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">Criminal (BNS)</button>
+          <button type="button" data-qcat="Contract &amp; Tort" class="qcat-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">Contract &amp; Tort</button>
+          <button type="button" data-qcat="Procedure &amp; Property" class="qcat-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">Procedure &amp; Property</button>
+        </div>
+        <div class="space-y-3 pt-1">
+          <div class="flex items-center justify-between text-xs text-slate-400">
+            <span id="quizBadge" class="px-2 py-0.5 rounded-md bg-slate-800 text-amber-300 font-medium">Constitution</span>
+            <span id="quizCounter">Question 1 of 12</span>
+          </div>
+          <p id="quizQuestion" class="text-sm sm:text-base font-medium text-white leading-relaxed"></p>
+          <div id="quizOptions" class="space-y-2"></div>
+          <div id="quizFeedback" class="hidden rounded-xl p-3.5 text-xs leading-relaxed border"></div>
+          <div class="flex justify-end">
+            <button id="nextQuizBtn" type="button" class="hidden inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-xs sm:text-sm font-semibold text-slate-950 transition">
+              <span>Next Question</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 px-4 py-2 rounded-xl bg-amber-500 text-slate-950 text-xs font-semibold shadow-lg opacity-0 pointer-events-none transition-opacity duration-300"></div>
+
+  <script>
+    const SUBJECTS = [
+      { id: "s1", name: "Constitutional Law (I & II)", cat: "Public Law", statutes: "Constitution of India, 1950", topics: "Preamble, Fundamental Rights (Art. 12–35), DPSP, Fundamental Duties, Federalism, Parliament, Judiciary, Writs & Emergency", cases: "Kesavananda Bharati (1973), Maneka Gandhi (1978), S.R. Bommai (1994)" },
+      { id: "s2", name: "Substantive Criminal Law (BNS)", cat: "Criminal Law", statutes: "Bharatiya Nyaya Sanhita, 2023 (replaces IPC 1860)", topics: "General Exceptions, Private Defence, Abetment, Conspiracy, Offences against Body (Murder, Culpable Homicide), Organised Crime, Property & Defamation", cases: "K.M. Nanavati (1961), Virsa Singh (1958), Bachan Singh (1980)" },
+      { id: "s3", name: "Criminal Procedure (BNSS)", cat: "Criminal Law", statutes: "Bharatiya Nagarik Suraksha Sanhita, 2023 (replaces CrPC 1973)", topics: "FIR & Zero FIR, Arrest & Bail, Police Custody, Charge-sheet, Cognizance, Summary/Warrant/Sessions Trials, Appeals & Revision", cases: "Lalita Kumari (2013), Arnesh Kumar (2014), Satender Kumar Antil (2022)" },
+      { id: "s4", name: "Law of Evidence (BSA)", cat: "Procedural & Ethics", statutes: "Bharatiya Sakshya Adhiniyam, 2023 (replaces IEA 1872)", topics: "Relevancy & Admissibility, Admissions & Confessions, Dying Declaration, Electronic/Digital Records, Burden of Proof & Estoppel", cases: "Pakala Narayana Swami (1939), Arjun Panditrao (2020)" },
+      { id: "s5", name: "Law of Contracts (I & II)", cat: "Civil & Commercial", statutes: "Indian Contract Act, 1872; Specific Relief Act, 1963", topics: "Offer, Acceptance, Consideration, Free Consent, Void Agreements, Breach & Damages, Indemnity, Guarantee, Bailment, Pledge & Agency", cases: "Mohori Bibee (1903), Carlill v. Carbolic Smoke Ball, Hadley v. Baxendale" },
+      { id: "s6", name: "Law of Torts & Consumer Protection", cat: "Civil & Commercial", statutes: "Consumer Protection Act, 2019; Motor Vehicles Act, 1988", topics: "Negligence, Nuisance, Defamation, Strict & Absolute Liability, Vicarious Liability, Medical Negligence & Consumer Commissions", cases: "M.C. Mehta v. Union of India (1987), Donoghue v. Stevenson (1932)" },
+      { id: "s7", name: "Family Law (Hindu & Muslim Law)", cat: "Civil & Commercial", statutes: "Hindu Marriage Act, 1955; Hindu Succession Act, 1956; Special Marriage Act, 1954", topics: "Marriage, Divorce Grounds, Maintenance, Adoption, Guardianship, Coparcenary & Mitakshara Succession, Muslim Nikah, Talaq & Mehar", cases: "Shayara Bano (2017), Vineeta Sharma v. Rakesh Sharma (2020)" },
+      { id: "s8", name: "Property Law & Easements", cat: "Civil & Commercial", statutes: "Transfer of Property Act, 1882; Indian Easements Act, 1882", topics: "Vested & Contingent Interest, Rule Against Perpetuity, Lis Pendens, Part Performance, Sale, Mortgage, Lease, Gift & Exchange", cases: "Tulk v. Moxhay, Bellamy v. Sabine (Lis Pendens)" },
+      { id: "s9", name: "Civil Procedure Code & Limitation", cat: "Procedural & Ethics", statutes: "Code of Civil Procedure, 1908; Limitation Act, 1963", topics: "Jurisdiction, Res Sub Judice (Sec. 10), Res Judicata (Sec. 11), Pleadings, Written Statement, Temporary Injunctions (Order 39), Execution & Appeals", cases: "Daryao v. State of UP (1961), Salem Advocate Bar Assn (2005)" },
+      { id: "s10", name: "Administrative Law", cat: "Public Law", statutes: "Right to Information Act, 2005; Lokpal & Lokayuktas Act, 2013", topics: "Separation of Powers, Delegated Legislation, Principles of Natural Justice (Audi Alteram Partem & Nemo Judex), Judicial Review & Tribunals", cases: "A.K. Kraipak (1969), Maneka Gandhi (1978), L. Chandra Kumar (1997)" },
+      { id: "s11", name: "Jurisprudence & Legal Theory", cat: "Public Law", statutes: "Foundational Legal Philosophy", topics: "Natural Law, Analytical Positivism (Austin, Hart, Kelsen), Sociological & Realist Schools, Legal Rights & Duties (Hohfeld), Ownership & Possession", cases: "Theoretical foundations applied across Constitutional & Statutory Interpretation" },
+      { id: "s12", name: "Company & Corporate Law", cat: "Civil & Commercial", statutes: "Companies Act, 2013; Insolvency and Bankruptcy Code, 2016", topics: "Incorporation, Lifting Corporate Veil, MOA & AOA, Directors' Duties, Oppression & Mismanagement, Winding Up & NCLT", cases: "Salomon v. Salomon (1897), Tata Consultancy Services v. Cyrus Mistry (2021)" },
+      { id: "s13", name: "Labour & Environmental Law", cat: "Public Law", statutes: "Industrial Disputes Act, 1947; Environment (Protection) Act, 1986; NGT Act, 2010", topics: "Industrial Relations, Minimum Wages, Trade Unions, Precautionary Principle, Polluter Pays, Public Trust Doctrine & EIA", cases: "Vellore Citizens Welfare Forum (1996), M.C. Mehta v. Kamal Nath (1997)" },
+      { id: "s14", name: "International Law & Professional Ethics", cat: "Procedural & Ethics", statutes: "Advocates Act, 1961; Contempt of Courts Act, 1971; UN Charter", topics: "Sources of International Law, Treaties, Extradition, ICJ, Bar Council Rules, Duties of Advocates to Court & Client, Professional Misconduct", cases: "Vishaka v. State of Rajasthan (1997), In Re: Vinay Chandra Mishra" }
+    ];
+
+    const ARTICLES = [
+      { num: "1", cat: "Union & States", title: "Name and Territory of the Union", desc: "India, that is Bharat, shall be a Union of States. Lists States and Union Territories in the First Schedule.", case: "Berubari Union Case (1960)" },
+      { num: "3", cat: "Union & States", title: "Formation of New States & Alteration of Boundaries", desc: "Empowers Parliament by law to form a new State or alter areas, boundaries, or names of existing States.", case: "Babulal Parate v. State of Bombay (1960)" },
+      { num: "12", cat: "Fundamental Rights", title: "Definition of 'State'", desc: "Includes Government and Parliament of India, State Governments/Legislatures, and all local or other authorities within India or under Government control.", case: "R.D. Shetty v. IAAI (1979); Ajay Hasia (1981)" },
+      { num: "13", cat: "Fundamental Rights", title: "Laws Inconsistent with Fundamental Rights", desc: "Declares pre- and post-constitutional laws void to the extent they contravene Fundamental Rights; basis of Judicial Review.", case: "Kesavananda Bharati (1973); I.R. Coelho (2007)" },
+      { num: "14", cat: "Fundamental Rights", title: "Equality Before Law", desc: "Guarantees equality before law and equal protection of the laws within India; prohibits arbitrariness and permits reasonable classification.", case: "E.P. Royappa (1974); State of West Bengal v. Anwar Ali Sarkar" },
+      { num: "15", cat: "Fundamental Rights", title: "Prohibition of Discrimination", desc: "Prohibits discrimination by the State on grounds only of religion, race, caste, sex, or place of birth, with enabling clauses for women, children, and SEBCs/EWS.", case: "Navtej Singh Johar (2018); Janhit Abhiyan (2022)" },
+      { num: "16", cat: "Fundamental Rights", title: "Equality of Opportunity in Public Employment", desc: "Guarantees equal opportunity in public employment and enables reservations for backward classes and EWS.", case: "Indra Sawhney v. Union of India (1992)" },
+      { num: "17", cat: "Fundamental Rights", title: "Abolition of Untouchability", desc: "Abolishes untouchability and forbids its practice in any form; enforceable against both State and private individuals.", case: "People's Union for Democratic Rights (1982)" },
+      { num: "19", cat: "Fundamental Rights", title: "Six Fundamental Freedoms", desc: "Protects freedom of speech & expression, assembly, association, movement, residence, and profession, subject to reasonable restrictions.", case: "Shreya Singhal (2015); Anuradha Bhasin (2020)" },
+      { num: "20", cat: "Fundamental Rights", title: "Protection in Respect of Conviction for Offences", desc: "Protects against ex-post-facto criminal laws (20(1)), double jeopardy (20(2)), and self-incrimination (20(3)).", case: "Selvi v. State of Karnataka (2010)" },
+      { num: "21", cat: "Fundamental Rights", title: "Protection of Life and Personal Liberty", desc: "No person shall be deprived of life or personal liberty except according to procedure established by law (must be fair, just, and reasonable).", case: "Maneka Gandhi (1978); K.S. Puttaswamy (2017 - Privacy)" },
+      { num: "21A", cat: "Fundamental Rights", title: "Right to Education", desc: "Added by 86th Amendment (2002): State shall provide free and compulsory education to all children aged 6 to 14 years.", case: "Unni Krishnan (1993); Society for Unaided Private Schools (2012)" },
+      { num: "22", cat: "Fundamental Rights", title: "Protection Against Arrest and Detention", desc: "Right to be informed of grounds of arrest, consult a lawyer, and be produced before a Magistrate within 24 hours; regulates preventive detention.", case: "D.K. Basu v. State of West Bengal (1997)" },
+      { num: "25", cat: "Fundamental Rights", title: "Freedom of Conscience and Religion", desc: "Guarantees freedom of conscience and right freely to profess, practice, and propagate religion, subject to public order, morality, and health.", case: "Indian Young Lawyers Assn (Sabarimala, 2018)" },
+      { num: "32", cat: "Judiciary & Writs", title: "Remedies for Enforcement of Fundamental Rights", desc: "Heart and soul of the Constitution: empowers the Supreme Court to issue writs of Habeas Corpus, Mandamus, Prohibition, Quo Warranto, and Certiorari.", case: "Romesh Thappar (1950); L. Chandra Kumar (1997)" },
+      { num: "39A", cat: "DPSP & Duties", title: "Equal Justice and Free Legal Aid", desc: "Directs the State to ensure the legal system promotes justice on equal opportunity and provides free legal aid.", case: "Hussainara Khatoon (1979)" },
+      { num: "44", cat: "DPSP & Duties", title: "Uniform Civil Code for Citizens", desc: "Directs the State to endeavour to secure for the citizens a uniform civil code throughout the territory of India.", case: "Mohd. Ahmed Khan v. Shah Bano (1985); Sarla Mudgal (1995)" },
+      { num: "50", cat: "DPSP & Duties", title: "Separation of Judiciary from Executive", desc: "Directs the State to take steps to separate the judiciary from the executive in the public services of the State.", case: "Union of India v. R. Gandhi (2010)" },
+      { num: "51A", cat: "DPSP & Duties", title: "Fundamental Duties", desc: "Added by 42nd Amendment (1976) on Swaran Singh Committee recommendation; lists 11 duties of every citizen (11th added by 86th Amendment).", case: "AIIMS Students Union v. AIIMS (2002)" },
+      { num: "72", cat: "Union & States", title: "Pardoning Power of the President", desc: "Empowers the President to grant pardons, reprieves, respites, or remissions of punishment in Union/court-martial/death-sentence cases.", case: "Maru Ram (1980); Shatrughan Chauhan (2014)" },
+      { num: "123", cat: "Union & States", title: "Ordinance-Making Power of the President", desc: "Allows President to promulgate ordinances when either House of Parliament is not in session; must be laid before Parliament within 6 weeks of reassembly.", case: "D.C. Wadhwa (1987); Krishna Kumar Singh (2017)" },
+      { num: "136", cat: "Judiciary & Writs", title: "Special Leave to Appeal by Supreme Court (SLP)", desc: "Discretionary power of the Supreme Court to grant special leave to appeal from any judgment or order of any court or tribunal in India.", case: "Pritam Singh v. State (1950)" },
+      { num: "141", cat: "Judiciary & Writs", title: "Law Declared by Supreme Court Binding", desc: "The law declared by the Supreme Court shall be binding on all courts within the territory of India.", case: "Bengal Immunity Co. (1955)" },
+      { num: "142", cat: "Judiciary & Writs", title: "Complete Justice Power of Supreme Court", desc: "Empowers the Supreme Court to pass any decree or order necessary for doing complete justice in any cause or matter pending before it.", case: "Union Carbide Corp. (1991); Ayodhya Verdict (2019)" },
+      { num: "226", cat: "Judiciary & Writs", title: "Power of High Courts to Issue Writs", desc: "Wider than Article 32: High Courts can issue writs both for Fundamental Rights and for 'any other purpose' (ordinary legal rights).", case: "L. Chandra Kumar (1997)" },
+      { num: "246", cat: "Union & States", title: "Subject-Matter of Union & State Laws", desc: "Distributes legislative powers via Seventh Schedule: Union List (List I), State List (List II), and Concurrent List (List III).", case: "Prafulla Kumar Mukherjee (1947 - Pith & Substance)" },
+      { num: "300A", cat: "Union & States", title: "Right to Property", desc: "Moved from Fundamental Rights by 44th Amendment (1978): no person shall be deprived of his property save by authority of law.", case: "K.T. Plantation (2011); Vidya Devi (2020)" },
+      { num: "311", cat: "Union & States", title: "Dismissal, Removal or Reduction of Civil Servants", desc: "Provides constitutional safeguards to civil servants: no dismissal by subordinate authority and mandatory inquiry with reasonable opportunity of hearing.", case: "Union of India v. Tulsiram Patel (1985)" },
+      { num: "324", cat: "Union & States", title: "Election Commission of India", desc: "Vests superintendence, direction, and control of elections to Parliament, State Legislatures, President, and Vice-President in the Election Commission.", case: "Anoop Baranwal v. Union of India (2023)" },
+      { num: "352", cat: "Emergency & Amendment", title: "Proclamation of National Emergency", desc: "Declared on grounds of war, external aggression, or armed rebellion (term substituted by 44th Amendment, 1978) on written Cabinet advice.", case: "Minerva Mills v. Union of India (1980)" },
+      { num: "356", cat: "Emergency & Amendment", title: "President's Rule (Failure of Constitutional Machinery)", desc: "Imposed when a State Government cannot be carried on in accordance with the Constitution; subject to judicial review and Parliamentary approval within 2 months.", case: "S.R. Bommai v. Union of India (1994)" },
+      { num: "360", cat: "Emergency & Amendment", title: "Financial Emergency", desc: "Declared if the financial stability or credit of India or any part is threatened (never imposed in India so far).", case: "Constitutional Emergency Provision" },
+      { num: "368", cat: "Emergency & Amendment", title: "Power of Parliament to Amend Constitution", desc: "Sets out procedure to amend the Constitution (special majority, plus half of States for federal provisions) without destroying the Basic Structure.", case: "Kesavananda Bharati (1973); Minerva Mills (1980)" }
+    ];
+
+    const PARTS = [
+      ["Part I", "The Union and its Territory", "Art. 1 – 4"],
+      ["Part II", "Citizenship", "Art. 5 – 11"],
+      ["Part III", "Fundamental Rights", "Art. 12 – 35"],
+      ["Part IV", "Directive Principles of State Policy (DPSP)", "Art. 36 – 51"],
+      ["Part IVA", "Fundamental Duties (42nd Amendment, 1976)", "Art. 51A"],
+      ["Part V", "The Union (Executive, Parliament, Judiciary, CAG)", "Art. 52 – 151"],
+      ["Part VI", "The States (Governor, Legislature, High Courts)", "Art. 152 – 237"],
+      ["Part VII", "States in Part B of First Schedule (Repealed by 7th Amdt)", "Repealed"],
+      ["Part VIII", "The Union Territories", "Art. 239 – 242"],
+      ["Part IX", "The Panchayats (73rd Amendment, 1992)", "Art. 243 – 243O"],
+      ["Part IXA", "The Municipalities (74th Amendment, 1992)", "Art. 243P – 243ZG"],
+      ["Part IXB", "The Co-operative Societies (97th Amendment, 2011)", "Art. 243ZH – 243ZT"],
+      ["Part X", "The Scheduled and Tribal Areas", "Art. 244 – 244A"],
+      ["Part XI", "Relations between the Union and the States", "Art. 245 – 263"],
+      ["Part XII", "Finance, Property, Contracts and Suits", "Art. 264 – 300A"],
+      ["Part XIII", "Trade, Commerce and Intercourse within India", "Art. 301 – 307"],
+      ["Part XIV", "Services under the Union and the States", "Art. 308 – 323"],
+      ["Part XIVA", "Tribunals (42nd Amendment, 1976)", "Art. 323A – 323B"],
+      ["Part XV", "Elections", "Art. 324 – 329A"],
+      ["Part XVI", "Special Provisions Relating to Certain Classes", "Art. 330 – 342A"],
+      ["Part XVII", "Official Language", "Art. 343 – 351"],
+      ["Part XVIII", "Emergency Provisions", "Art. 352 – 360"],
+      ["Part XIX", "Miscellaneous", "Art. 361 – 367"],
+      ["Part XX", "Amendment of the Constitution", "Art. 368"],
+      ["Part XXI", "Temporary, Transitional and Special Provisions", "Art. 369 – 392"],
+      ["Part XXII", "Short Title, Commencement, Authoritative Text & Repeals", "Art. 393 – 395"]
+    ];
+
+    const SCHEDULES = [
+      ["1st Schedule", "Names of States & Union Territories and their territorial jurisdiction", "Art. 1 & 4"],
+      ["2nd Schedule", "Emoluments, allowances & privileges of President, Governors, Judges, Speaker & CAG", "Art. 59, 65, 75, 97, 125, 148, 158, 164, 186, 221"],
+      ["3rd Schedule", "Forms of Oaths and Affirmations for Ministers, MPs, MLAs, Judges & CAG", "Art. 75, 84, 99, 124, 146, 173, 188, 219"],
+      ["4th Schedule", "Allocation of seats in the Rajya Sabha to States and Union Territories", "Art. 4 & 80"],
+      ["5th Schedule", "Administration and control of Scheduled Areas and Scheduled Tribes", "Art. 244(1)"],
+      ["6th Schedule", "Administration of Tribal Areas in Assam, Meghalaya, Tripura, and Mizoram", "Art. 244(2) & 275"],
+      ["7th Schedule", "Division of powers: Union List (List I), State List (List II), Concurrent List (List III)", "Art. 246"],
+      ["8th Schedule", "22 Officially recognized languages of India (originally 14)", "Art. 344 & 351"],
+      ["9th Schedule", "Validation of certain Acts & Regulations (added by 1st Amendment, 1951)", "Art. 31B"],
+      ["10th Schedule", "Anti-Defection Law: disqualification on ground of defection (52nd Amdt, 1985)", "Art. 102 & 191"],
+      ["11th Schedule", "Powers & responsibilities of Panchayats — 29 matters (73rd Amdt, 1992)", "Art. 243G"],
+      ["12th Schedule", "Powers & responsibilities of Municipalities — 18 matters (74th Amdt, 1992)", "Art. 243W"]
+    ];
+
+    const BNS_MAP = [
+      ["Community Service (New Punishment)", "Section 4", "Not in IPC"],
+      ["Definition of Murder", "Section 101", "Section 300"],
+      ["Punishment for Murder & Mob Lynching", "Section 103", "Section 302 (Mob Lynching new)"],
+      ["Causing Death by Negligence", "Section 106", "Section 304A"],
+      ["Organised Crime", "Section 111", "Not in IPC"],
+      ["Terrorist Act", "Section 113", "Not in IPC"],
+      ["Acts Endangering Sovereignty, Unity & Integrity", "Section 152", "Section 124A (Sedition repealed)"],
+      ["Criminal Breach of Trust", "Section 316", "Section 405 / 406"],
+      ["Cheating", "Section 318", "Section 415 / 420"],
+      ["Defamation", "Section 356", "Section 499 / 500"]
+    ];
+
+    const BARE_ACTS = [
+      { title: "Bharatiya Nyaya Sanhita (BNS), 2023", cat: "New Criminal Laws", year: "In force Jul 1, 2024", summary: "Substantive criminal code with 358 sections (replacing IPC's 511). Introduces community service, organised crime, terrorist act, and mob lynching." },
+      { title: "Bharatiya Nagarik Suraksha Sanhita (BNSS), 2023", cat: "New Criminal Laws", year: "In force Jul 1, 2024", summary: "Governs criminal investigation, Zero FIR, e-FIR, arrest, bail, forensic mandates for serious offences, and trial timelines (replaces CrPC 1973)." },
+      { title: "Bharatiya Sakshya Adhiniyam (BSA), 2023", cat: "New Criminal Laws", year: "In force Jul 1, 2024", summary: "Governs admissibility and proof in courts; expands primary evidence to include electronic and digital records (replaces Indian Evidence Act 1872)." },
+      { title: "Indian Contract Act, 1872", cat: "Civil & Commercial", year: "1872", summary: "Foundational law for valid contracts (Sec. 10), void agreements, breach damages (Sec. 73–74), indemnity, guarantee, bailment, and agency." },
+      { title: "Specific Relief Act, 1963", cat: "Civil & Commercial", year: "1963 (Amdt 2018)", summary: "Provides civil remedies for specific performance of contracts, recovery of possession, rectification, cancellation, and preventive injunctions." },
+      { title: "Companies Act, 2013", cat: "Civil & Commercial", year: "2013", summary: "Regulates incorporation, share capital, corporate governance, directors' liabilities, CSR, NCLT/NCLAT, and winding up of companies." },
+      { title: "Code of Civil Procedure (CPC), 1908", cat: "Procedure & Property", year: "1908", summary: "Governs civil suits, jurisdiction, Res Judicata (Sec. 11), pleadings (Orders VI–VIII), temporary injunctions (Order 39), execution, and appeals." },
+      { title: "Transfer of Property Act, 1882", cat: "Procedure & Property", year: "1882", summary: "Regulates transfer of immovable property inter vivos: sale, mortgage, lease, exchange, gift, rule against perpetuity (Sec. 14), and lis pendens (Sec. 52)." },
+      { title: "Limitation Act, 1963", cat: "Procedure & Property", year: "1963", summary: "Prescribes time limits for filing suits, appeals, and applications, including condonation of delay (Sec. 5) and acknowledgment (Sec. 18)." },
+      { title: "Consumer Protection Act, 2019", cat: "Special & Social", year: "2019", summary: "Protects consumer rights against unfair trade practices, misleading ads, and e-commerce defects via District, State, and National Commissions (CCPA)." },
+      { title: "Right to Information (RTI) Act, 2005", cat: "Special & Social", year: "2005", summary: "Empowers citizens to request information from public authorities within 30 days (48 hours for life/liberty) to promote transparency." },
+      { title: "Advocates Act, 1961", cat: "Special & Social", year: "1961", summary: "Establishes Bar Council of India and State Bar Councils; governs enrollment, right to practice, and disciplinary action for misconduct." }
+    ];
+
+    const QUIZ_BANK = [
+      { cat: "Constitution", q: "Which Schedule of the Indian Constitution deals with Anti-Defection Law?", opts: ["Eighth Schedule", "Ninth Schedule", "Tenth Schedule", "Eleventh Schedule"], ans: 2, exp: "The Tenth Schedule (added by the 52nd Amendment, 1985) covers disqualification on the ground of defection (Art. 102 & 191)." },
+      { cat: "Constitution", q: "Under Article 226, High Courts can issue writs for:", opts: ["Fundamental Rights only", "Fundamental Rights and any other legal purpose", "Criminal appeals only", "Union List matters only"], ans: 1, exp: "Article 226 gives High Courts wider writ jurisdiction than Article 32, covering both Fundamental Rights and ordinary legal rights." },
+      { cat: "Constitution", q: "Which Article empowers the Supreme Court to pass orders for 'complete justice'?", opts: ["Article 136", "Article 141", "Article 142", "Article 143"], ans: 2, exp: "Article 142 empowers the Supreme Court to pass any decree or order necessary for doing complete justice in a pending matter." },
+      { cat: "Criminal (BNS)", q: "On which date did BNS, BNSS, and BSA 2023 come into force across India?", opts: ["January 26, 2024", "April 1, 2024", "July 1, 2024", "December 25, 2023"], ans: 2, exp: "All three new criminal laws came into force on July 1, 2024 (except Section 106(2) of BNS)." },
+      { cat: "Criminal (BNS)", q: "Under the Bharatiya Nyaya Sanhita (BNS), 2023, which section covers Cheating (formerly IPC Section 420)?", opts: ["Section 103", "Section 152", "Section 318", "Section 356"], ans: 2, exp: "BNS Section 318 covers Cheating (formerly IPC 415/420), while Section 316 covers Criminal Breach of Trust." },
+      { cat: "Criminal (BNS)", q: "How many total sections does the Bharatiya Nyaya Sanhita (BNS), 2023 contain?", opts: ["358 sections", "484 sections", "511 sections", "531 sections"], ans: 0, exp: "BNS streamlines criminal offences into 358 sections, down from 511 sections in the IPC, 1860." },
+      { cat: "Contract & Tort", q: "Under Section 25 of the Indian Contract Act, 1872, an agreement without consideration is generally:", opts: ["Valid", "Void", "Voidable", "Unenforceable only if oral"], ans: 1, exp: "An agreement made without consideration is void under Section 25, subject to specific statutory exceptions." },
+      { cat: "Contract & Tort", q: "Which landmark Indian case established the doctrine of 'Absolute Liability' for hazardous industries?", opts: ["Rylands v. Fletcher", "M.C. Mehta v. Union of India (Oleum Gas Leak)", "Donoghue v. Stevenson", "Mohori Bibee v. Dharmodas Ghose"], ans: 1, exp: "In M.C. Mehta (1987), the Supreme Court held hazardous enterprises strictly and absolutely liable without Rylands v. Fletcher exceptions." },
+      { cat: "Contract & Tort", q: "In Mohori Bibee v. Dharmodas Ghose (1903), the Privy Council held that a minor's agreement is:", opts: ["Voidable at minor's option", "Void ab initio (from the beginning)", "Valid if ratified at majority", "Valid for luxury goods"], ans: 1, exp: "Under Section 11 of the Indian Contract Act, a minor is incompetent to contract, making a minor's agreement void ab initio." },
+      { cat: "Procedure & Property", q: "Which section of the Code of Civil Procedure (CPC), 1908 embodies the doctrine of Res Judicata?", opts: ["Section 9", "Section 10", "Section 11", "Section 151"], ans: 2, exp: "Section 11 CPC bars re-litigation of matters directly and substantially in issue that have already been finally decided." },
+      { cat: "Procedure & Property", q: "The doctrine of 'Lis Pendens' (transfer during pendency of a suit) is found in which section of the Transfer of Property Act?", opts: ["Section 14", "Section 41", "Section 52", "Section 53A"], ans: 2, exp: "Section 52 TPA provides that property cannot be transferred during pending litigation so as to affect the rights of any other party." },
+      { cat: "Procedure & Property", q: "Which section of the Limitation Act, 1963 allows condonation of delay in filing appeals/applications for 'sufficient cause'?", opts: ["Section 3", "Section 5", "Section 12", "Section 18"], ans: 1, exp: "Section 5 allows courts to admit an appeal or application after the prescribed period if sufficient cause is shown (does not apply to suits)." }
+    ];
+
+    let studied = {};
+    try {
+      const raw = localStorage.getItem("vidhisetu_law_v1");
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") studied = parsed.studied || {};
+      }
+    } catch (_) {}
+
+    function saveStudied() {
+      try {
+        localStorage.setItem("vidhisetu_law_v1", JSON.stringify({ studied }));
+      } catch (_) {}
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("opacity-0");
+      setTimeout(() => t.classList.add("opacity-0"), 2000);
+    }
+
+    // Main Tabs
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll(".tab-btn").forEach((b) => {
+          const active = b.dataset.tab === target;
+          b.className = active
+            ? "tab-btn flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-500 text-slate-950 transition"
+            : "tab-btn flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-400 hover:text-white transition";
+        });
+        document.querySelectorAll(".tab-panel").forEach((p) => {
+          p.classList.toggle("active", p.id === "panel-" + target);
+        });
+      });
+    });
+
+    // Subjects Logic
+    let activeSubjectCat = "All";
+    function renderSubjects() {
+      const q = document.getElementById("subjectSearch").value.trim().toLowerCase();
+      const grid = document.getElementById("subjectsGrid");
+      grid.innerHTML = "";
+
+      const totalDone = SUBJECTS.filter((s) => studied[s.id]).length;
+      document.getElementById("headerProgress").textContent = `${totalDone} / ${SUBJECTS.length} Studied`;
+      document.getElementById("subjectProgressBar").style.width = `${Math.round((totalDone / SUBJECTS.length) * 100)}%`;
+
+      const filtered = SUBJECTS.filter((s) => {
+        const catMatch = activeSubjectCat === "All" || s.cat === activeSubjectCat;
+        const textMatch = !q || `${s.name} ${s.statutes} ${s.topics} ${s.cases}`.toLowerCase().includes(q);
+        return catMatch && textMatch;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full text-center py-8 text-xs text-slate-400">No subjects match your search.</div>`;
+        return;
+      }
+
+      filtered.forEach((s) => {
+        const isDone = Boolean(studied[s.id]);
+        const card = document.createElement("div");
+        card.className = `rounded-2xl border p-4 flex flex-col justify-between gap-3 transition ${
+          isDone ? "bg-emerald-500/5 border-emerald-500/30" : "bg-slate-900 border-slate-800"
+        }`;
+        card.innerHTML = `
+          <div class="space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <span class="px-2 py-0.5 rounded-md bg-slate-800 text-amber-300 text-[11px] font-semibold">${s.cat}</span>
+              <button type="button" class="toggle-sub-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition ${
+                isDone ? "bg-emerald-500 text-slate-950 border-emerald-500" : "bg-slate-950 text-slate-300 border-slate-700 hover:border-amber-500"
+              }">${isDone ? "Studied" : "Mark Studied"}</button>
+            </div>
+            <h3 class="text-sm sm:text-base font-semibold text-white">${s.name}</h3>
+            <p class="text-xs text-amber-200/90 font-medium">${s.statutes}</p>
+            <p class="text-xs text-slate-300 leading-relaxed"><strong class="text-slate-200">Core Topics:</strong> ${s.topics}</p>
+            <p class="text-xs text-slate-400 leading-relaxed"><strong class="text-slate-300">Key Cases:</strong> ${s.cases}</p>
+          </div>
+        `;
+        card.querySelector(".toggle-sub-btn").addEventListener("click", () => {
+          studied[s.id] = !studied[s.id];
+          saveStudied();
+          renderSubjects();
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    document.getElementById("subjectSearch").addEventListener("input", renderSubjects);
+    document.getElementById("resetSubjectsBtn").addEventListener("click", () => {
+      studied = {};
+      saveStudied();
+      renderSubjects();
+      showToast("Study progress reset");
+    });
+    document.querySelectorAll(".scat-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeSubjectCat = btn.dataset.scat;
+        document.querySelectorAll(".scat-btn").forEach((b) => {
+          b.className = b === btn
+            ? "scat-btn px-3 py-1 rounded-lg text-xs font-semibold bg-amber-500 text-slate-950"
+            : "scat-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700";
+        });
+        renderSubjects();
+      });
+    });
+
+    // Constitution Logic
+    let activeConstView = "articles";
+    let activeArticlePart = "All";
+
+    function renderConstitution() {
+      const container = document.getElementById("constitutionContent");
+      const controls = document.getElementById("articleControls");
+      controls.style.display = activeConstView === "articles" ? "block" : "none";
+      container.innerHTML = "";
+
+      if (activeConstView === "articles") {
+        const q = document.getElementById("articleSearch").value.trim().toLowerCase();
+        const filtered = ARTICLES.filter((a) => {
+          const partMatch = activeArticlePart === "All" || a.cat === activeArticlePart;
+          const textMatch = !q || `article ${a.num} ${a.title} ${a.desc} ${a.case}`.toLowerCase().includes(q);
+          return partMatch && textMatch;
+        });
+        if (!filtered.length) {
+          container.innerHTML = `<div class="text-center py-8 text-xs text-slate-400">No articles match your search.</div>`;
+          return;
+        }
+        const grid = document.createElement("div");
+        grid.className = "grid grid-cols-1 md:grid-cols-2 gap-3";
+        filtered.forEach((a) => {
+          const el = document.createElement("div");
+          el.className = "rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-1.5";
+          el.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-lg bg-amber-500/20 text-amber-300 text-xs font-bold">Article ${a.num}</span>
+              <span class="text-[11px] text-slate-400">${a.cat}</span>
+            </div>
+            <h3 class="text-sm font-semibold text-white">${a.title}</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">${a.desc}</p>
+            <p class="text-[11px] text-emerald-400/90 pt-0.5"><strong>Landmark Case:</strong> ${a.case}</p>
+          `;
+          grid.appendChild(el);
+        });
+        container.appendChild(grid);
+      } else if (activeConstView === "parts") {
+        const wrap = document.createElement("div");
+        wrap.className = "rounded-2xl bg-slate-900 border border-slate-800 overflow-hidden";
+        wrap.innerHTML = `
+          <div class="divide-y divide-slate-800">
+            ${PARTS.map(([p, name, rng]) => `
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 px-4 py-3">
+                <div><span class="text-xs font-bold text-amber-400 mr-2">${p}</span><span class="text-xs sm:text-sm text-white font-medium">${name}</span></div>
+                <span class="text-xs text-slate-400 shrink-0">${rng}</span>
+              </div>
+            `).join("")}
+          </div>
+        `;
+        container.appendChild(wrap);
+      } else {
+        const grid = document.createElement("div");
+        grid.className = "grid grid-cols-1 md:grid-cols-2 gap-3";
+        SCHEDULES.forEach(([sch, desc, arts]) => {
+          const el = document.createElement("div");
+          el.className = "rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-1.5";
+          el.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-amber-400">${sch}</span>
+              <span class="text-[11px] text-slate-400">${arts}</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${desc}</p>
+          `;
+          grid.appendChild(el);
+        });
+        container.appendChild(grid);
+      }
+    }
+
+    document.querySelectorAll(".cview-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeConstView = btn.dataset.cview;
+        document.querySelectorAll(".cview-btn").forEach((b) => {
+          b.className = b === btn
+            ? "cview-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-500 text-slate-950"
+            : "cview-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-400 hover:text-white";
+        });
+        renderConstitution();
+      });
+    });
+
+    document.getElementById("articleSearch").addEventListener("input", renderConstitution);
+    document.querySelectorAll(".apart-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeArticlePart = btn.dataset.apart;
+        document.querySelectorAll(".apart-btn").forEach((b) => {
+          b.className = b === btn
+            ? "apart-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-500 text-slate-950"
+            : "apart-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700";
+        });
+        renderConstitution();
+      });
+    });
+
+    // All Laws Logic
+    let activeLawCat = "All";
+    function renderBnsTable() {
+      const tbody = document.getElementById("bnsTableBody");
+      tbody.innerHTML = BNS_MAP.map(([off, bns, ipc]) => `
+        <tr>
+          <td class="py-2 pr-3 font-medium">${off}</td>
+          <td class="py-2 pr-3 text-amber-300 font-semibold">${bns}</td>
+          <td class="py-2 text-slate-400">${ipc}</td>
+        </tr>
+      `).join("");
+    }
+
+    function renderLaws() {
+      const q = document.getElementById("lawSearch").value.trim().toLowerCase();
+      const grid = document.getElementById("lawsGrid");
+      grid.innerHTML = "";
+      const filtered = BARE_ACTS.filter((l) => {
+        const catMatch = activeLawCat === "All" || l.cat === activeLawCat;
+        const textMatch = !q || `${l.title} ${l.year} ${l.summary}`.toLowerCase().includes(q);
+        return catMatch && textMatch;
+      });
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full text-center py-8 text-xs text-slate-400">No Bare Acts match your search.</div>`;
+        return;
+      }
+      filtered.forEach((l) => {
+        const el = document.createElement("div");
+        el.className = "rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2";
+        el.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2 py-0.5 rounded-md bg-slate-800 text-amber-300 text-[11px] font-semibold">${l.cat}</span>
+            <span class="text-[11px] text-slate-400">${l.year}</span>
+          </div>
+          <h4 class="text-sm font-semibold text-white">${l.title}</h4>
+          <p class="text-xs text-slate-300 leading-relaxed">${l.summary}</p>
+        `;
+        grid.appendChild(el);
+      });
+    }
+
+    document.getElementById("lawSearch").addEventListener("input", renderLaws);
+    document.querySelectorAll(".lcat-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeLawCat = btn.dataset.lcat;
+        document.querySelectorAll(".lcat-btn").forEach((b) => {
+          b.className = b === btn
+            ? "lcat-btn px-3 py-1 rounded-lg text-xs font-semibold bg-amber-500 text-slate-950"
+            : "lcat-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700";
+        });
+        renderLaws();
+      });
+    });
+
+    // Quiz Logic
+    let activeQuizCat = "All";
+    let quizIdx = 0;
+    let quizCorrect = 0;
+    let quizAnswered = 0;
+
+    function getQuizPool() {
+      return activeQuizCat === "All" ? QUIZ_BANK : QUIZ_BANK.filter((q) => q.cat === activeQuizCat);
+    }
+
+    function renderQuiz() {
+      const pool = getQuizPool();
+      if (quizIdx >= pool.length) quizIdx = 0;
+      const item = pool[quizIdx];
+      document.getElementById("quizBadge").textContent = item.cat;
+      document.getElementById("quizCounter").textContent = `Question ${quizIdx + 1} of ${pool.length}`;
+      document.getElementById("quizScore").textContent = `Score: ${quizCorrect} / ${quizAnswered}`;
+      document.getElementById("quizQuestion").textContent = item.q;
+
+      const fb = document.getElementById("quizFeedback");
+      const nextBtn = document.getElementById("nextQuizBtn");
+      fb.classList.add("hidden");
+      nextBtn.classList.add("hidden");
+
+      const optsEl = document.getElementById("quizOptions");
+      optsEl.innerHTML = "";
+      let locked = false;
+
+      item.opts.forEach((opt, i) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "w-full text-left px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 hover:border-amber-500/60 text-xs sm:text-sm text-slate-200 transition";
+        b.textContent = opt;
+        b.addEventListener("click", () => {
+          if (locked) return;
+          locked = true;
+          quizAnswered += 1;
+          const ok = i === item.ans;
+          if (ok) quizCorrect += 1;
+          Array.from(optsEl.children).forEach((c, ci) => {
+            if (ci === item.ans) {
+              c.className = "w-full text-left px-4 py-3 rounded-xl bg-emerald-500/15 border border-emerald-500 text-xs sm:text-sm text-emerald-300 font-medium";
+            } else if (ci === i && !ok) {
+              c.className = "w-full text-left px-4 py-3 rounded-xl bg-rose-500/15 border border-rose-500 text-xs sm:text-sm text-rose-300";
+            }
+          });
+          fb.textContent = (ok ? "Correct! " : "Incorrect. ") + item.exp;
+          fb.className = ok
+            ? "rounded-xl p-3.5 text-xs leading-relaxed border bg-emerald-500/10 border-emerald-500/30 text-emerald-200"
+            : "rounded-xl p-3.5 text-xs leading-relaxed border bg-rose-500/10 border-rose-500/30 text-rose-200";
+          fb.classList.remove("hidden");
+          nextBtn.classList.remove("hidden");
+          document.getElementById("quizScore").textContent = `Score: ${quizCorrect} / ${quizAnswered}`;
+        });
+        optsEl.appendChild(b);
+      });
+    }
+
+    document.getElementById("nextQuizBtn").addEventListener("click", () => {
+      quizIdx = (quizIdx + 1) % getQuizPool().length;
+      renderQuiz();
+    });
+    document.getElementById("quizRestartBtn").addEventListener("click", () => {
+      quizIdx = 0;
+      quizCorrect = 0;
+      quizAnswered = 0;
+      renderQuiz();
+    });
+    document.querySelectorAll(".qcat-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeQuizCat = btn.dataset.qcat;
+        quizIdx = 0;
+        document.querySelectorAll(".qcat-btn").forEach((b) => {
+          b.className = b === btn
+            ? "qcat-btn px-3 py-1 rounded-lg text-xs font-semibold bg-amber-500 text-slate-950"
+            : "qcat-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700";
+        });
+        renderQuiz();
+      });
+    });
+
+    renderSubjects();
+    renderConstitution();
+    renderBnsTable();
+    renderLaws();
+    renderQuiz();
+    if (window.lucide) lucide.createIcons();
+  </script>
+</body>
+</html>
